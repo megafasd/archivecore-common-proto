@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "description": "gRPC contracts of the RAG chatbot and the TypeScript generated from them",
-  "type": "module",
   "scripts": {
     "gen": "node scripts/gen.mjs",
     "check": "node scripts/check.mjs"

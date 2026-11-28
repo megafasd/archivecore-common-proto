@@ -1,0 +1,15 @@
+{
+  "name": "common-proto",
+  "version": "1.0.0",
+  "private": true,
+  "description": "gRPC contracts of the RAG chatbot and the TypeScript generated from them",
+  "type": "module",
+  "scripts": {
+    "gen": "node scripts/gen.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "grpc-tools": "1.12.4",
+    "ts-proto": "2.23.9"
+  }
+}

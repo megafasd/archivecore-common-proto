@@ -18,6 +18,7 @@ message CreateMessageRequest {
   int32 prompt_tokens = 5;
   int32 completion_tokens = 6;
   string attachments_json = 7;
+  string personality = 8;  // empty = "neutral"
 }
 
 message MessageResponse {

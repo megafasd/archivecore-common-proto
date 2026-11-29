@@ -21,6 +21,8 @@ export interface CreateMessageRequest {
   promptTokens: number;
   completionTokens: number;
   attachmentsJson: string;
+  /** empty = "neutral" */
+  personality: string;
 }
 
 export interface MessageResponse {

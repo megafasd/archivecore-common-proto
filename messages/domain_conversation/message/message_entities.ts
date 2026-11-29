@@ -24,6 +24,8 @@ export interface Message {
   createdAt: string;
   /** JSON array of files sent with this message, opaque to this service */
   attachmentsJson: string;
+  /** assistant: the personality that wrote it (neutral, vision, ...); "neutral" for older rows */
+  personality: string;
 }
 
 export const CONVERSATION_SERVICE_API_PACKAGE_NAME = "conversation_service_api";

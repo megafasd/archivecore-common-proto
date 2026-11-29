@@ -1,0 +1,67 @@
+syntax = "proto3";
+
+package knowledge_service_api;
+
+import "domain_knowledge/document/document_entities.proto";
+
+service DocumentService {
+  rpc CreateDocument(CreateDocumentRequest) returns (DocumentResponse);
+  rpc GetDocument(GetDocumentRequest) returns (DocumentResponse);
+  rpc ListDocuments(ListDocumentsRequest) returns (ListDocumentsResponse);
+  rpc UpdateDocumentStatus(UpdateDocumentStatusRequest) returns (DocumentResponse);
+  // What the user knows about the file (artist, speaker, a correction); shown to the chat model.
+  rpc UpdateDocumentNote(UpdateDocumentNoteRequest) returns (DocumentResponse);
+  // Publishes document.deleted so file storage and running jobs can clean up.
+  rpc DeleteDocument(DeleteDocumentRequest) returns (DeleteDocumentResponse);
+}
+
+message CreateDocumentRequest {
+  string filename = 1;
+  string mime = 2;
+  string modality = 3;
+  string scope = 4;
+  string conversation_id = 5;
+  int64 size_bytes = 6;
+}
+
+message DocumentResponse {
+  Document document = 1;
+}
+
+message GetDocumentRequest {
+  string id = 1;
+}
+
+message ListDocumentsRequest {
+  int32 page = 1;              // 1-based; 0 = 1
+  int32 limit = 2;             // 1..100; 0 = 100
+  string scope = 3;            // empty = any
+  string conversation_id = 4;  // empty = any
+}
+
+message ListDocumentsResponse {
+  int32 count = 1;  // total matching, across all pages
+  repeated Document items = 2;
+  int32 page = 3;
+  int32 limit = 4;
+}
+
+message UpdateDocumentStatusRequest {
+  string id = 1;
+  string status = 2;
+  string error = 3;
+  int64 duration_ms = 4;  // only applied when > 0
+}
+
+message UpdateDocumentNoteRequest {
+  string id = 1;
+  string note = 2;  // at most 500 characters; empty clears it
+}
+
+message DeleteDocumentRequest {
+  string id = 1;
+}
+
+message DeleteDocumentResponse {
+  bool success = 1;
+}

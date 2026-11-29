@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package knowledge_service_api;
+
+import "domain_knowledge/chunk/chunk_entities.proto";
+
+// Makes no AI calls: embeddings arrive computed.
+service ChunkService {
+  rpc CreateChunks(CreateChunksRequest) returns (CreateChunksResponse);
+  rpc GetChunk(GetChunkRequest) returns (ChunkResponse);
+  rpc ListChunks(ListChunksRequest) returns (ListChunksResponse);
+  // Hybrid search: vector + full text, fused with reciprocal rank fusion.
+  rpc SearchChunks(SearchChunksRequest) returns (SearchChunksResponse);
+  // Replaces a chunk's text with the user's correction (re-embedded by the caller) and marks it edited.
+  rpc UpdateChunk(UpdateChunkRequest) returns (ChunkResponse);
+}
+
+message CreateChunksRequest {
+  string document_id = 1;
+  repeated ChunkInput chunks = 2;
+}
+
+message CreateChunksResponse {
+  int32 count = 1;
+}
+
+message ChunkResponse {
+  Chunk chunk = 1;
+}
+
+message GetChunkRequest {
+  string id = 1;
+}
+
+message ListChunksRequest {
+  int32 page = 1;   // 1-based; 0 = 1
+  int32 limit = 2;  // 1..100; 0 = 100
+  string document_id = 3;
+}
+
+message ListChunksResponse {
+  int32 count = 1;  // total for the document, across all pages
+  repeated Chunk items = 2;
+  int32 page = 3;
+  int32 limit = 4;
+}
+
+message SearchChunksRequest {
+  repeated float embedding = 1;
+  string query_text = 2;
+  string conversation_id = 3;  // conversation attachments are searched only for this id
+  int32 top_k = 4;
+  // When set, search only these documents (still within the scope above), e.g. a file the user pointed at.
+  repeated string document_ids = 5;
+}
+
+message SearchChunksResponse {
+  repeated SearchHit hits = 1;
+}
+
+message UpdateChunkRequest {
+  string id = 1;
+  string content = 2;
+  int32 token_count = 3;
+  repeated float embedding = 4;  // embedding of the new content
+}

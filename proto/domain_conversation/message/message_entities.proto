@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package conversation_service_api;
+
+message Message {
+  string id = 1;
+  string conversation_id = 2;
+  string role = 3;              // user | assistant
+  string content = 4;
+  string citations_json = 5;    // JSON array, opaque to this service
+  int32 prompt_tokens = 6;
+  int32 completion_tokens = 7;
+  string created_at = 8;        // ISO 8601
+  string attachments_json = 9;  // JSON array of files sent with this message, opaque to this service
+}

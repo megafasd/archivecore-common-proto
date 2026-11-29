@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package knowledge_service_api;
+
+// An uploaded file: its metadata and ingestion status. Its text lives in chunks.
+message Document {
+  string id = 1;
+  string filename = 2;
+  string mime = 3;
+  string modality = 4;         // text | audio | video
+  string scope = 5;            // library | conversation
+  string conversation_id = 6;  // empty for library documents; a conversation_service_api id
+  string status = 7;           // queued | extracting | transcribing | captioning | analyzing | embedding | ready | failed
+  string error = 8;
+  int64 duration_ms = 9;       // 0 for text
+  int64 size_bytes = 10;
+  int32 chunk_count = 11;
+  string created_at = 12;      // ISO 8601
+  string note = 13;            // the user's note about this file, empty if none
+}

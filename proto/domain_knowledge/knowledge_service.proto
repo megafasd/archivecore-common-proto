@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package knowledge_service_api;
+
+// Knowledge domain: documents, their chunks and vectors, and hybrid search.
+// Served by service-layer (Postgres schema "knowledge").
+
+import public "domain_knowledge/chunk/chunk_entities.proto";
+import public "domain_knowledge/chunk/chunk_service.proto";
+
+import public "domain_knowledge/document/document_entities.proto";
+import public "domain_knowledge/document/document_service.proto";

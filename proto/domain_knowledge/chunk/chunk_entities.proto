@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package knowledge_service_api;
+
+// A piece of a document's text (or transcript window) and its embedding.
+message Chunk {
+  string id = 1;
+  string document_id = 2;
+  int32 chunk_index = 3;
+  string content = 4;
+  int32 token_count = 5;
+  int64 start_ms = 6;
+  int64 end_ms = 7;
+  string frame_path = 8;
+  int32 embedding_dim = 9;
+  repeated float embedding_preview = 10;  // first few values, for the inspector
+  bool edited = 11;                       // the user corrected this text
+}
+
+// A chunk to store, with its embedding already computed by the caller.
+message ChunkInput {
+  int32 chunk_index = 1;
+  string content = 2;
+  int32 token_count = 3;
+  int64 start_ms = 4;   // -1 when the chunk has no timeline (text documents)
+  int64 end_ms = 5;     // -1 when the chunk has no timeline
+  string frame_path = 6;
+  repeated float embedding = 7;
+}
+
+message SearchHit {
+  Chunk chunk = 1;
+  string filename = 2;
+  string modality = 3;
+  float similarity = 4;  // cosine similarity, 1 = identical
+  int32 vector_rank = 5; // 0 = not in the vector candidates
+  int32 text_rank = 6;   // 0 = not in the full-text candidates
+  float rrf_score = 7;
+  string note = 8;       // the document's note, so callers need no extra lookup
+}

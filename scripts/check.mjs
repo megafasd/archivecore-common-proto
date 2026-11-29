@@ -1,16 +1,24 @@
-// Fails when ts/ is not what proto/ generates: a proto was edited without
+// Fails when messages/ is not what proto/ generates: a proto was edited without
 // running `npm run gen`, or a generated file was edited by hand.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
-const committed = join(root, 'ts');
+const committed = join(root, 'messages');
 const fresh = mkdtempSync(join(tmpdir(), 'common-proto-'));
+
+const filesUnder = (dir) =>
+  existsSync(dir)
+    ? readdirSync(dir, { recursive: true })
+        .map((f) => String(f).replaceAll('\\', '/'))
+        .filter((f) => statSync(join(dir, f)).isFile())
+    : [];
+
 try {
   execFileSync(process.execPath, [join(root, 'scripts', 'gen.mjs'), fresh], { stdio: 'ignore' });
-  const names = new Set([...readdirSync(committed), ...readdirSync(fresh)]);
+  const names = new Set([...filesUnder(committed), ...filesUnder(fresh)]);
   const stale = [...names].filter((n) => {
     try {
       return !readFileSync(join(committed, n)).equals(readFileSync(join(fresh, n)));
@@ -19,10 +27,10 @@ try {
     }
   });
   if (stale.length) {
-    console.error(`ts/ is out of date: ${stale.join(', ')}. Run npm run gen and commit the result.`);
+    console.error(`messages/ is out of date: ${stale.join(', ')}. Run npm run gen and commit the result.`);
     process.exit(1);
   }
-  console.log(`ts/ matches proto/ (${names.size} files)`);
+  console.log(`messages/ matches proto/ (${names.size} files)`);
 } finally {
   rmSync(fresh, { recursive: true, force: true });
 }

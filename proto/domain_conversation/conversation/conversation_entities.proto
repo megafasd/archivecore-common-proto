@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package conversation_service_api;
+
+message Conversation {
+  string id = 1;
+  string title = 2;
+  string created_at = 3;  // ISO 8601
+}

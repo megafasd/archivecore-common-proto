@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package healthcheck;
+
+// Standard health check, served by the service layer.
+// SERVING means the service and its database (with pgvector) are reachable.
+
+message HealthCheckRequest {
+  string service = 1;
+}
+
+message HealthCheckResponse {
+  enum ServingStatus {
+    UNKNOWN = 0;
+    SERVING = 1;
+    NOT_SERVING = 2;
+    SERVICE_UNKNOWN = 3;
+  }
+  ServingStatus status = 1;
+}
+
+service HealthCheckService {
+  rpc Check(HealthCheckRequest) returns (HealthCheckResponse);
+}

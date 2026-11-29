@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package conversation_service_api;
+
+import "domain_conversation/message/message_entities.proto";
+
+service MessageService {
+  rpc CreateMessage(CreateMessageRequest) returns (MessageResponse);
+  // Oldest first.
+  rpc ListMessages(ListMessagesRequest) returns (ListMessagesResponse);
+}
+
+message CreateMessageRequest {
+  string conversation_id = 1;
+  string role = 2;
+  string content = 3;
+  string citations_json = 4;
+  int32 prompt_tokens = 5;
+  int32 completion_tokens = 6;
+  string attachments_json = 7;
+}
+
+message MessageResponse {
+  Message message = 1;
+}
+
+message ListMessagesRequest {
+  int32 page = 1;   // 1-based; 0 = 1
+  int32 limit = 2;  // 1..100; 0 = 100
+  string conversation_id = 3;
+}
+
+message ListMessagesResponse {
+  int32 count = 1;  // total in the conversation, across all pages
+  repeated Message items = 2;
+  int32 page = 3;
+  int32 limit = 4;
+}

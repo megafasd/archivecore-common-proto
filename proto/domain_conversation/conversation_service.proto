@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package conversation_service_api;
+
+// Conversation domain: chats and their messages.
+// Served by service-layer (Postgres schema "conversation").
+
+import public "domain_conversation/conversation/conversation_entities.proto";
+import public "domain_conversation/conversation/conversation_service.proto";
+
+import public "domain_conversation/message/message_entities.proto";
+import public "domain_conversation/message/message_service.proto";

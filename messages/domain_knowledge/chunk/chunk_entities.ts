@@ -25,6 +25,8 @@ export interface Chunk {
   embeddingPreview: number[];
   /** the user corrected this text */
   edited: boolean;
+  /** 1-based PDF page; 0 = none */
+  page: number;
 }
 
 /** A chunk to store, with its embedding already computed by the caller. */
@@ -38,6 +40,8 @@ export interface ChunkInput {
   endMs: number;
   framePath: string;
   embedding: number[];
+  /** 1-based PDF page; 0 = none */
+  page: number;
 }
 
 export interface SearchHit {
@@ -53,6 +57,21 @@ export interface SearchHit {
   rrfScore: number;
   /** the document's note, so callers need no extra lookup */
   note: string;
+}
+
+/**
+ * A correction that applies in one conversation only: when that conversation's
+ * prompt is built, `before` in the chunk is read as `after`. The chunk itself
+ * never changes, so other conversations still see the original text.
+ */
+export interface ChunkOverride {
+  id: string;
+  chunkId: string;
+  conversationId: string;
+  before: string;
+  after: string;
+  /** ISO 8601 */
+  createdAt: string;
 }
 
 export const KNOWLEDGE_SERVICE_API_PACKAGE_NAME = "knowledge_service_api";

@@ -15,6 +15,7 @@ message Chunk {
   int32 embedding_dim = 9;
   repeated float embedding_preview = 10;  // first few values, for the inspector
   bool edited = 11;                       // the user corrected this text
+  int32 page = 12;                        // 1-based PDF page; 0 = none
 }
 
 // A chunk to store, with its embedding already computed by the caller.
@@ -26,6 +27,7 @@ message ChunkInput {
   int64 end_ms = 5;     // -1 when the chunk has no timeline
   string frame_path = 6;
   repeated float embedding = 7;
+  int32 page = 8;       // 1-based PDF page; 0 = none
 }
 
 message SearchHit {
@@ -37,4 +39,16 @@ message SearchHit {
   int32 text_rank = 6;   // 0 = not in the full-text candidates
   float rrf_score = 7;
   string note = 8;       // the document's note, so callers need no extra lookup
+}
+
+// A correction that applies in one conversation only: when that conversation's
+// prompt is built, `before` in the chunk is read as `after`. The chunk itself
+// never changes, so other conversations still see the original text.
+message ChunkOverride {
+  string id = 1;
+  string chunk_id = 2;
+  string conversation_id = 3;
+  string before = 4;
+  string after = 5;
+  string created_at = 6;  // ISO 8601
 }

@@ -7,7 +7,7 @@
 /* eslint-disable */
 import { GrpcMethod, GrpcStreamMethod } from "@nestjs/microservices";
 import { Observable } from "rxjs";
-import { Chunk, ChunkInput, SearchHit } from "./chunk_entities";
+import { Chunk, ChunkInput, ChunkOverride, SearchHit } from "./chunk_entities";
 
 export const protobufPackage = "knowledge_service_api";
 
@@ -66,6 +66,42 @@ export interface UpdateChunkRequest {
   tokenCount: number;
   /** embedding of the new content */
   embedding: number[];
+  /**
+   * When set, the update happens only if the chunk's content is still exactly this
+   * (otherwise ABORTED), so two corrections cannot overwrite each other.
+   */
+  expectedContent: string;
+}
+
+export interface CreateChunkOverrideRequest {
+  chunkId: string;
+  conversationId: string;
+  before: string;
+  after: string;
+}
+
+export interface ChunkOverrideResponse {
+  override: ChunkOverride | undefined;
+}
+
+export interface ListChunkOverridesRequest {
+  conversationId: string;
+  /** empty = every override of the conversation */
+  chunkIds: string[];
+}
+
+export interface ListChunkOverridesResponse {
+  items: ChunkOverride[];
+}
+
+export interface DeleteChunkOverrideRequest {
+  id: string;
+  /** must match: a conversation can only remove its own */
+  conversationId: string;
+}
+
+export interface DeleteChunkOverrideResponse {
+  success: boolean;
 }
 
 export const KNOWLEDGE_SERVICE_API_PACKAGE_NAME = "knowledge_service_api";
@@ -86,6 +122,14 @@ export interface ChunkServiceClient {
   /** Replaces a chunk's text with the user's correction (re-embedded by the caller) and marks it edited. */
 
   updateChunk(request: UpdateChunkRequest): Observable<ChunkResponse>;
+
+  /** Per-conversation corrections, applied at prompt time; the chunk is untouched. */
+
+  createChunkOverride(request: CreateChunkOverrideRequest): Observable<ChunkOverrideResponse>;
+
+  listChunkOverrides(request: ListChunkOverridesRequest): Observable<ListChunkOverridesResponse>;
+
+  deleteChunkOverride(request: DeleteChunkOverrideRequest): Observable<DeleteChunkOverrideResponse>;
 }
 
 /** Makes no AI calls: embeddings arrive computed. */
@@ -110,11 +154,34 @@ export interface ChunkServiceController {
   /** Replaces a chunk's text with the user's correction (re-embedded by the caller) and marks it edited. */
 
   updateChunk(request: UpdateChunkRequest): Promise<ChunkResponse> | Observable<ChunkResponse> | ChunkResponse;
+
+  /** Per-conversation corrections, applied at prompt time; the chunk is untouched. */
+
+  createChunkOverride(
+    request: CreateChunkOverrideRequest,
+  ): Promise<ChunkOverrideResponse> | Observable<ChunkOverrideResponse> | ChunkOverrideResponse;
+
+  listChunkOverrides(
+    request: ListChunkOverridesRequest,
+  ): Promise<ListChunkOverridesResponse> | Observable<ListChunkOverridesResponse> | ListChunkOverridesResponse;
+
+  deleteChunkOverride(
+    request: DeleteChunkOverrideRequest,
+  ): Promise<DeleteChunkOverrideResponse> | Observable<DeleteChunkOverrideResponse> | DeleteChunkOverrideResponse;
 }
 
 export function ChunkServiceControllerMethods() {
   return function (constructor: Function) {
-    const grpcMethods: string[] = ["createChunks", "getChunk", "listChunks", "searchChunks", "updateChunk"];
+    const grpcMethods: string[] = [
+      "createChunks",
+      "getChunk",
+      "listChunks",
+      "searchChunks",
+      "updateChunk",
+      "createChunkOverride",
+      "listChunkOverrides",
+      "deleteChunkOverride",
+    ];
     for (const method of grpcMethods) {
       const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
       GrpcMethod("ChunkService", method)(constructor.prototype[method], method, descriptor);

@@ -7,7 +7,7 @@ message Document {
   string id = 1;
   string filename = 2;
   string mime = 3;
-  string modality = 4;         // text | audio | video
+  string modality = 4;         // text | audio | video | image
   string scope = 5;            // library | conversation
   string conversation_id = 6;  // empty for library documents; a conversation_service_api id
   string status = 7;           // queued | extracting | transcribing | captioning | analyzing | embedding | ready | failed

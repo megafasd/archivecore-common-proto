@@ -13,6 +13,10 @@ service ChunkService {
   rpc SearchChunks(SearchChunksRequest) returns (SearchChunksResponse);
   // Replaces a chunk's text with the user's correction (re-embedded by the caller) and marks it edited.
   rpc UpdateChunk(UpdateChunkRequest) returns (ChunkResponse);
+  // Per-conversation corrections, applied at prompt time; the chunk is untouched.
+  rpc CreateChunkOverride(CreateChunkOverrideRequest) returns (ChunkOverrideResponse);
+  rpc ListChunkOverrides(ListChunkOverridesRequest) returns (ListChunkOverridesResponse);
+  rpc DeleteChunkOverride(DeleteChunkOverrideRequest) returns (DeleteChunkOverrideResponse);
 }
 
 message CreateChunksRequest {
@@ -63,4 +67,36 @@ message UpdateChunkRequest {
   string content = 2;
   int32 token_count = 3;
   repeated float embedding = 4;  // embedding of the new content
+  // When set, the update happens only if the chunk's content is still exactly this
+  // (otherwise ABORTED), so two corrections cannot overwrite each other.
+  string expected_content = 5;
+}
+
+message CreateChunkOverrideRequest {
+  string chunk_id = 1;
+  string conversation_id = 2;
+  string before = 3;
+  string after = 4;
+}
+
+message ChunkOverrideResponse {
+  ChunkOverride override = 1;
+}
+
+message ListChunkOverridesRequest {
+  string conversation_id = 1;
+  repeated string chunk_ids = 2;  // empty = every override of the conversation
+}
+
+message ListChunkOverridesResponse {
+  repeated ChunkOverride items = 1;
+}
+
+message DeleteChunkOverrideRequest {
+  string id = 1;
+  string conversation_id = 2;  // must match: a conversation can only remove its own
+}
+
+message DeleteChunkOverrideResponse {
+  bool success = 1;
 }

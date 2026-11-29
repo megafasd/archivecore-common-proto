@@ -15,7 +15,7 @@ export interface Document {
   id: string;
   filename: string;
   mime: string;
-  /** text | audio | video */
+  /** text | audio | video | image */
   modality: string;
   /** library | conversation */
   scope: string;

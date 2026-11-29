@@ -53,14 +53,14 @@ npm install
 # edit proto/**/*.proto
 npm run gen      # regenerates messages/ from scratch
 npm run check    # fails if messages/ is not what proto/ generates
-git commit -am "..." && git tag v2.1.0
+git commit -am "..." && git tag v2.2.0
 ```
 
 Then, in each layer that needs the change:
 
 ```
-cd src/app/common-proto && git fetch && git checkout v2.1.0 && cd ../../..
-git add src/app/common-proto && git commit -m "Bump common-proto to v2.1.0"
+cd src/app/common-proto && git fetch && git checkout v2.2.0 && cd ../../..
+git add src/app/common-proto && git commit -m "Bump common-proto to v2.2.0"
 ```
 
 Keep changes backward compatible where possible: add fields with new numbers, and never reuse or renumber them. That way the layers can be bumped one at a time.

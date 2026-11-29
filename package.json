@@ -1,6 +1,6 @@
 {
   "name": "common-proto",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "description": "gRPC contracts of the RAG chatbot and the TypeScript generated from them",
   "scripts": {

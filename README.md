@@ -1,6 +1,8 @@
 # common-proto
 
-The gRPC contracts of the RAG chatbot, and the TypeScript generated from them. It is a git submodule of [business-layer](../business-layer) and [service-layer](../service-layer), mounted at `src/app/common-proto/` in each.
+Part of a six-repo project (business-layer, service-layer, frontend, infra, rag-db-schema, common-proto) cloned side by side in one folder; see [Get the code](https://github.com/megafasd/infra#2-get-the-code).
+
+The gRPC contracts of the RAG chatbot, and the TypeScript generated from them. It is a git submodule of [business-layer](https://github.com/megafasd/business-layer) and [service-layer](https://github.com/megafasd/service-layer), mounted at `src/app/common-proto/` in each.
 
 The layout follows the `reference-common-proto` convention: one folder per domain, one folder per entity, and separate `_entities` and `_service` files.
 
@@ -69,12 +71,12 @@ Keep changes backward compatible where possible: add fields with new numbers, an
 
 ## Cloning the layers
 
-The repos have no remote yet, so the submodule URL is a local path (`../common-proto`), and git blocks local-file submodules by default. Allow it per command:
+The submodule URL is relative (`../common-proto`): git resolves it against the layer's own remote, so on GitHub this repo must be named `common-proto` and sit under the same owner as the layers. Clone a layer with its contracts:
 
 ```
-git -c protocol.file.allow=always clone --recurse-submodules <path>/business-layer
+git clone --recurse-submodules https://github.com/megafasd/business-layer
 # or, in an existing clone:
-git -c protocol.file.allow=always submodule update --init
+git submodule update --init
 ```
 
-With real remotes, the flag is no longer needed.
+The layers pin a commit of this repo, so push its tags and commits before pushing a layer that points at them. Cloning from a local folder instead of GitHub, git blocks file-path submodules: add `-c protocol.file.allow=always` after `git`.

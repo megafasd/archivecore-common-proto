@@ -1,8 +1,8 @@
 {
-  "name": "common-proto",
+  "name": "archivecore-common-proto",
   "version": "2.2.0",
   "private": true,
-  "description": "gRPC contracts of the RAG chatbot and the TypeScript generated from them",
+  "description": "gRPC contracts of Archive Core and the TypeScript generated from them",
   "scripts": {
     "gen": "node scripts/gen.mjs",
     "check": "node scripts/check.mjs"

@@ -1,8 +1,8 @@
-# common-proto
+# Archive Core: gRPC contracts (archivecore-common-proto)
 
-Part of a six-repo project (business-layer, service-layer, frontend, infra, rag-db-schema, common-proto) cloned side by side in one folder; see [Get the code](https://github.com/megafasd/infra#2-get-the-code).
+Part of **Archive Core**, a six-repo project (archivecore-bl-api, archivecore-sl-service, archivecore-web, archivecore-infra, archivecore-db-schema, archivecore-common-proto) cloned side by side in one folder; see [Get the code](https://github.com/megafasd/archivecore-infra#2-get-the-code).
 
-The gRPC contracts of the RAG chatbot, and the TypeScript generated from them. It is a git submodule of [business-layer](https://github.com/megafasd/business-layer) and [service-layer](https://github.com/megafasd/service-layer), mounted at `src/app/common-proto/` in each.
+The gRPC contracts of Archive Core, and the TypeScript generated from them. It is a git submodule of [business-layer](https://github.com/megafasd/archivecore-bl-api) and [service-layer](https://github.com/megafasd/archivecore-sl-service), mounted at `src/app/common-proto/` in each.
 
 The layout follows the `reference-common-proto` convention: one folder per domain, one folder per entity, and separate `_entities` and `_service` files.
 
@@ -71,10 +71,10 @@ Keep changes backward compatible where possible: add fields with new numbers, an
 
 ## Cloning the layers
 
-The submodule URL is relative (`../common-proto`): git resolves it against the layer's own remote, so on GitHub this repo must be named `common-proto` and sit under the same owner as the layers. Clone a layer with its contracts:
+The submodule URL is relative (`../archivecore-common-proto`): git resolves it against the layer's own remote, so on GitHub this repo must be named `archivecore-common-proto` and sit under the same owner as the layers. Clone a layer with its contracts:
 
 ```
-git clone --recurse-submodules https://github.com/megafasd/business-layer
+git clone --recurse-submodules https://github.com/megafasd/archivecore-bl-api business-layer
 # or, in an existing clone:
 git submodule update --init
 ```
